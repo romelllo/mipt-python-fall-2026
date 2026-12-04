@@ -18,6 +18,7 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
     "pytest-cov>=4.1.0",
+    "pytest-mock>=3.17.0",
     "ruff>=0.6.0",
     "ty>=0.0.14",
 ]
@@ -35,6 +36,12 @@ packages = ["seminars"]
 [tool.ruff]
 target-version = "py310"
 line-length = 88
+# Файлы с намеренными ошибками для семинара 11. При проверке всего проекта
+# ruff их пропускает, но проверяет, если передать путь к файлу явно.
+extend-exclude = [
+    "seminars/seminar_11_code_quality/examples/01_messy_code.py",
+    "seminars/seminar_11_code_quality/exercises/starter/task_1_1/grades_report.py",
+]
 
 [tool.ruff.lint]
 select = [
@@ -72,4 +79,9 @@ addopts = "-v --tb=short"
 # =====================
 # ty Configuration
 # =====================
-[tool.ty]
+[tool.ty.src]
+# Файлы с намеренными ошибками типов для семинара 11 (см. extend-exclude выше)
+exclude = [
+    "seminars/seminar_11_code_quality/examples/02_type_errors.py",
+    "seminars/seminar_11_code_quality/exercises/starter/task_1_2/students.py",
+]
